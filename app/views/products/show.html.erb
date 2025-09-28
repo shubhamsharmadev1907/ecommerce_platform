@@ -1,0 +1,21 @@
+<div class="row">
+  <div class="col-md-8">
+    <h1><%= @product.title %></h1>
+    <p><%= @product.description %></p>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3">
+      <p class="mb-1"><strong>Price: <%= number_to_currency(@product.price) %></strong></p>
+      <p>Inventory: <%= @product.inventory %></p>
+      <form action="<%= line_items_path %>" method="post">
+        <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
+        <input type="hidden" name="product_id" value="<%= @product.id %>">
+        <div class="mb-2">
+          <label>Quantity</label>
+          <input class="form-control" type="number" name="quantity" value="1" min="1">
+        </div>
+        <button class="btn btn-success w-100">Add to cart</button>
+      </form>
+    </div>
+  </div>
+</div>

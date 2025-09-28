@@ -1,0 +1,7 @@
+<h1>Sign up</h1>
+<%= form_with url: user_registration_path, local: true do |f| %>
+  <div class="mb-3"><%= f.label :email %><%= f.email_field :email, class: 'form-control' %></div>
+  <div class="mb-3"><%= f.label :password %><%= f.password_field :password, class: 'form-control' %></div>
+  <div class="mb-3"><%= f.label :password_confirmation %><%= f.password_field :password_confirmation, class: 'form-control' %></div>
+  <div class="mb-3"><%= f.submit 'Sign up', class: 'btn btn-primary' %></div>
+<% end %>

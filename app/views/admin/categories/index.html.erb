@@ -1,0 +1,20 @@
+<h1>Admin - Categories</h1>
+<a href="<%= new_admin_category_path %>" class="btn btn-primary mb-3">New Category</a>
+<table class="table">
+  <thead><tr><th>Name</th><th></th></tr></thead>
+  <tbody>
+    <% @categories.each do |c| %>
+      <tr>
+        <td><%= c.name %></td>
+        <td>
+          <a class="btn btn-sm btn-secondary" href="<%= edit_admin_category_path(c) %>">Edit</a>
+          <form action="<%= admin_category_path(c) %>" method="post" class="d-inline">
+            <input type="hidden" name="_method" value="delete">
+            <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
+            <button class="btn btn-sm btn-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

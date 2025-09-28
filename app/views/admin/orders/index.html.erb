@@ -1,0 +1,15 @@
+<h1>Admin - Orders</h1>
+<table class="table">
+  <thead><tr><th>ID</th><th>User</th><th>Status</th><th>Total</th><th></th></tr></thead>
+  <tbody>
+    <% @orders.each do |o| %>
+      <tr>
+        <td><%= o.id %></td>
+        <td><%= o.user&.email || 'Guest' %></td>
+        <td><%= o.status %></td>
+        <td><%= number_to_currency(o.total_cents.to_f/100) %></td>
+        <td><a class="btn btn-sm btn-primary" href="<%= admin_order_path(o) %>">View</a></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

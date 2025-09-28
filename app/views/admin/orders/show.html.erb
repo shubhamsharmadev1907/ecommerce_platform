@@ -1,0 +1,13 @@
+<h1>Order <%= @order.id %></h1>
+<p>User: <%= @order.user&.email || 'Guest' %></p>
+<p>Status: <%= @order.status %></p>
+<%= form_with model: [:admin, @order], local: true do |f| %>
+  <div class="mb-3"><%= f.label :status %><%= f.select :status, Order.statuses.keys.map { |k| [k.titleize, k] }, {}, class: 'form-select' %></div>
+  <div class="mb-3"><%= f.submit 'Update status', class: 'btn btn-primary' %></div>
+<% end %>
+<h3>Items</h3>
+<ul>
+  <% @order.line_items.each do |li| %>
+    <li><%= li.product.title %> x <%= li.quantity %> — <%= number_to_currency(li.price_cents.to_f/100) %></li>
+  <% end %>
+</ul>

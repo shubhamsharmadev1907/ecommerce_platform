@@ -1,0 +1,22 @@
+<h1>Admin - Products</h1>
+<a href="<%= new_admin_product_path %>" class="btn btn-primary mb-3">New Product</a>
+<table class="table">
+  <thead><tr><th>Title</th><th>Price</th><th>Inventory</th><th></th></tr></thead>
+  <tbody>
+    <% @products.each do |p| %>
+      <tr>
+        <td><%= p.title %></td>
+        <td><%= number_to_currency(p.price) %></td>
+        <td><%= p.inventory %></td>
+        <td>
+          <a class="btn btn-sm btn-secondary" href="<%= edit_admin_product_path(p) %>">Edit</a>
+          <form action="<%= admin_product_path(p) %>" method="post" class="d-inline">
+            <input type="hidden" name="_method" value="delete">
+            <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
+            <button class="btn btn-sm btn-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

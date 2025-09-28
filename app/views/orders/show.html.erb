@@ -1,0 +1,9 @@
+<h1>Order <%= @order.id %></h1>
+<p>Status: <%= @order.status %></p>
+<p>Total: <%= number_to_currency(@order.total_cents.to_f / 100) %></p>
+<h3>Items</h3>
+<ul>
+  <% @order.line_items.each do |li| %>
+    <li><%= li.product.title %> x <%= li.quantity %> — <%= number_to_currency(li.price_cents.to_f/100) %></li>
+  <% end %>
+</ul>

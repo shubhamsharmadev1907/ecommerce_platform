@@ -1,0 +1,33 @@
+<h1>Your Cart</h1>
+<% if @items.empty? %>
+  <p>Your cart is empty. <a href="<%= root_path %>">Continue shopping</a></p>
+<% else %>
+  <table class="table">
+    <thead><tr><th>Product</th><th>Qty</th><th>Price</th><th></th></tr></thead>
+    <tbody>
+      <% @items.each do |it| %>
+        <tr>
+          <td><%= it.product.title %></td>
+          <td>
+            <form action="<%= line_item_path(it.product.id) %>" method="post" class="d-inline">
+              <input type="hidden" name="_method" value="patch">
+              <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
+              <input type="number" name="quantity" value="<%= it.quantity %>" min="0" class="form-control d-inline-block" style="width:80px;">
+              <button class="btn btn-secondary btn-sm">Update</button>
+            </form>
+          </td>
+          <td><%= number_to_currency(it.product.price * it.quantity) %></td>
+          <td>
+            <form action="<%= line_item_path(it.product.id) %>" method="post">
+              <input type="hidden" name="_method" value="delete">
+              <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
+              <button class="btn btn-danger btn-sm">Remove</button>
+            </form>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <p><strong>Total: <%= number_to_currency(@total) %></strong></p>
+  <a href="<%= new_order_path %>" class="btn btn-primary">Checkout</a>
+<% end %>
