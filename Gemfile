@@ -31,7 +31,7 @@ gem "tzinfo-data", platforms: %i[ windows jruby ]
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
 
-gem 'jwt', '~> 2.6'
+gem 'jwt', '~> 3.1'
 gem 'cancancan', '~> 3.3'
 gem 'active_model_serializers', '~> 0.10.0'
 gem 'sidekiq', '~> 7.0'
