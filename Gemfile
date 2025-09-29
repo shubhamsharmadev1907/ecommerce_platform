@@ -35,7 +35,7 @@ gem 'jwt', '~> 2.6'
 gem 'cancancan', '~> 3.3'
 gem 'active_model_serializers', '~> 0.10.0'
 gem 'sidekiq', '~> 7.0'
-gem 'rspec-rails', '~> 5.0', group: [:development, :test]
+gem 'rspec-rails', '~> 8.0', group: [:development, :test]
 gem 'devise'
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
